@@ -3,6 +3,30 @@
 
 ---
 
+## 21 december, 2026 Update
+
+Started to add in lists of removed packages per device to the asset section to help guide users better, The first list is from a Motorola Moto G32 using lineage at Android 17, will be adding more lists in at a later date along with making sure each list is kept up to date.
+
+If you have used this project then please send us your devices list so we can add it in to the asset section of this repo. 
+
+You can get your device removed package list using these commands.
+
+For packages uninstalled for user 0 (removed for you but still sitting on the system partition),
+
+comm -13 <(adb shell pm list packages | sort) <(adb shell pm list packages -u | sort) > devicename-removed.txt
+
+For disabled packages,
+
+adb shell pm list packages -d
+
+For those fully removed via root,
+
+{ cat devicename-removed.txt 2>/dev/null; adb shell su -c 'pm list packages -d'; comm -13 <(adb shell su -c 'pm list packages' | sort) <(adb shell su -c 'pm list packages -u' | sort); } | sort -u -o devicename-removed.txt
+
+Make sure to replace devicename on the files with your actual devices name.
+
+---
+
 ## July 23, 2026 Update
 
 Dropped Hypatia from the system. Malware and file scanning is now handled in house by DresSecureComms, whose File Scan checks a single file or every installed app against seventy or more antivirus engines by fingerprint, so nothing you scan ever leaves the phone. DresSecureComms also took over caller ID and spam screening, which now runs entirely on the device with no number ever sent anywhere to be looked up.
